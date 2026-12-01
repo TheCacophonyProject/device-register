@@ -17,17 +17,22 @@
 package main
 
 import (
+	"context"
+	"encoding/json"
+	"fmt"
 	"net/url"
 	"os"
 	"os/exec"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/TheCacophonyProject/event-reporter/v3/eventclient"
 	"github.com/TheCacophonyProject/go-api"
 	"github.com/TheCacophonyProject/go-config"
 	"github.com/TheCacophonyProject/go-utils/logging"
+	"github.com/TheCacophonyProject/go-utils/saltutil"
 	"github.com/TheCacophonyProject/modemd/connrequester"
 	arg "github.com/alexflint/go-arg"
 	petname "github.com/dustinkirkland/golang-petname"
@@ -42,6 +47,7 @@ const (
 	minionIDFile            = "/etc/salt/minion_id"
 	defaultMinionIDPrefix   = "pi"
 	retryWait               = 5 * time.Second
+	grainsTimeout           = 2 * time.Minute
 )
 
 var version = "<not set>"
@@ -49,6 +55,7 @@ var log = logging.NewLogger("info")
 
 type Args struct {
 	Reboot               bool   `arg:"-r,--reboot" help:"reboot device after registering"`
+	StartServices        bool   `arg:"--start-services" help:"start the services that need a registered device after registering, rather than rebooting"`
 	API                  string `arg:"-a,--api" help:"url for the api server to register to"`
 	RemoveDeviceConfig   bool   `arg:"-d,--remove-device-config" help:"remove the device config files. This is useful if you need to register as a new device or to a different server."`
 	TestAPI              bool   `arg:"-t,--test-api" help:"use the test API. This will overwrite the API param"`
@@ -150,6 +157,13 @@ func runMain() error {
 		}
 	}
 
+	if args.StartServices {
+		if err := startServices(); err != nil {
+			log.Printf("Failed to start services, rebooting instead: %v", err)
+			args.Reboot = true
+		}
+	}
+	grainsSet.Wait()
 	if args.Reboot {
 		log.Println("Restarting device.")
 		if err := exec.Command("reboot").Run(); err != nil {
@@ -183,6 +197,36 @@ func register(args Args) error {
 		if err := writeToMinionIDFile(name); err != nil {
 			return err
 		}
+	}
+	// go-api sets salt grains when it registers, but only once there's a minion ID, so
+	// for a new device it can't. salt-call takes a while, so the services that
+	// don't use salt start meanwhile (see startServices).
+	grainsSet.Add(1)
+	go func() {
+		defer grainsSet.Done()
+		if err := setGrains(apiClient.DeviceName(), apiClient.GroupName()); err != nil {
+			log.Printf("Failed to set salt grains: %v", err)
+		}
+	}()
+	return nil
+}
+
+// grainsSet is done once the salt grains are set after registering.
+var grainsSet sync.WaitGroup
+
+// setGrains sets the device name and group grains, locally, as there may be no
+// connection to the salt master yet.
+func setGrains(name, group string) error {
+	grains, err := json.Marshal(saltutil.Grains{DeviceName: name, Group: group})
+	if err != nil {
+		return err
+	}
+	log.Printf("Setting salt grains to %s", grains)
+	ctx, cancel := context.WithTimeout(context.Background(), grainsTimeout)
+	defer cancel()
+	out, err := exec.CommandContext(ctx, "salt-call", "--local", "grains.setvals", string(grains)).CombinedOutput()
+	if err != nil {
+		return fmt.Errorf("%w: %s", err, out)
 	}
 	return nil
 }
