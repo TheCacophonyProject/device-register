@@ -3,11 +3,11 @@ module github.com/TheCacophonyProject/device-register
 go 1.25.0
 
 require (
-	github.com/TheCacophonyProject/event-reporter/v3 v3.9.0
-	github.com/TheCacophonyProject/go-api v1.2.3
-	github.com/TheCacophonyProject/go-config v1.24.0
+	github.com/TheCacophonyProject/event-reporter/v3 v3.14.0
+	github.com/TheCacophonyProject/go-api v1.4.0
+	github.com/TheCacophonyProject/go-config v1.37.0
 	github.com/TheCacophonyProject/go-utils v0.1.3
-	github.com/TheCacophonyProject/modemd v1.14.1-tc2
+	github.com/TheCacophonyProject/modemd v1.18.1
 	github.com/alexflint/go-arg v1.6.0
 	github.com/dustinkirkland/golang-petname v0.0.0-20240428194347-eebcea082ee0
 )
