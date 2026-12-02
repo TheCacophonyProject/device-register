@@ -1,7 +1,7 @@
 github.com/TheCacophonyProject/event-reporter/v3 v3.14.0 h1:boxwfXwQfuvleg3VZHCIjMkXphJAq7dCwzBWtu5s9/w=
 github.com/TheCacophonyProject/event-reporter/v3 v3.14.0/go.mod h1:clWXG2wvxVV2Y8EM4kvPHvo+apJzx1xDq3rvnYsKXrY=
-github.com/TheCacophonyProject/go-api v1.3.0 h1:HMmqbPj/wmXmu68C0LWJMM/xpQnGyjpvWsDQANQJVMI=
-github.com/TheCacophonyProject/go-api v1.3.0/go.mod h1:innR3kf5xnua2wbnLvOudI13j2TU1sGY1dxJQJLRZkI=
+github.com/TheCacophonyProject/go-api v1.4.0 h1:+wGgVcUtMnrHbwRj57LUxFUy73eubkrM0ksLWl9q9as=
+github.com/TheCacophonyProject/go-api v1.4.0/go.mod h1:GwSt+qXsu+M4eJWfiEDSxbJlZKygCH7hDiK+GzaZNG8=
 github.com/TheCacophonyProject/go-config v1.37.0 h1:WyANX7UTH8YRNigtAbKIuHKOaF+aKjRFz3ctFri4aRE=
 github.com/TheCacophonyProject/go-config v1.37.0/go.mod h1:+9Z/iu1atKlfwfbbyfpUHaDz9quCgo/BvCianA+zSAs=
 github.com/TheCacophonyProject/go-utils v0.1.3 h1:DSuDeJz7ZM00yQRLsoukWH0fnC+8X8+ziYxOl6l3wEY=

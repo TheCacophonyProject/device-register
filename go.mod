@@ -4,7 +4,7 @@ go 1.25.0
 
 require (
 	github.com/TheCacophonyProject/event-reporter/v3 v3.14.0
-	github.com/TheCacophonyProject/go-api v1.3.0
+	github.com/TheCacophonyProject/go-api v1.4.0
 	github.com/TheCacophonyProject/go-config v1.37.0
 	github.com/TheCacophonyProject/go-utils v0.1.3
 	github.com/TheCacophonyProject/modemd v1.18.1
