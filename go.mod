@@ -7,7 +7,7 @@ require (
 	github.com/TheCacophonyProject/go-api v1.4.0
 	github.com/TheCacophonyProject/go-config v1.37.0
 	github.com/TheCacophonyProject/go-utils v0.1.3
-	github.com/TheCacophonyProject/modemd v1.18.1
+	github.com/TheCacophonyProject/modemd v1.19.0
 	github.com/alexflint/go-arg v1.6.0
 	github.com/dustinkirkland/golang-petname v0.0.0-20240428194347-eebcea082ee0
 )
